@@ -100,7 +100,7 @@ below (matching `WEIGHTS` in `models.py`):
 Clone the repository and move into the project directory:
 
 ```bash
-git clone [https://github.com/tolgacakirci/ytu-prep-tracker.git](https://github.com/tolgacakirci/ytu-prep-tracker.git)
+git clone https://github.com/tolgacakirci/ytu-prep-tracker.git
 cd ytu-prep-tracker
 ```
 
