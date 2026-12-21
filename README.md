@@ -1,7 +1,6 @@
 # YTU Prep Tracker
 
-<img width="1600" height="755" alt="YTU Prep Tracker Live App"
-src="https://github.com/user-attachments/assets/bc2a18da-5ffb-4245-b17c-014de942bc45" />
+<img width="1600" height="751" alt="fotos" src="https://github.com/user-attachments/assets/85eca626-909e-499c-828d-ebdef3a361a8" />
 
 A modular Streamlit web application built in Python for tracking
 exam scores, attendance limits, and pass scenarios for the
