@@ -1,3 +1,4 @@
+<img width="1600" height="755" alt="foto" src="https://github.com/user-attachments/assets/bc2a18da-5ffb-4245-b17c-014de942bc45" />
 # YTU Prep Portal
 
 A modular Streamlit web application built in Python for tracking
