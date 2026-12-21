@@ -1,5 +1,7 @@
-<img width="1600" height="755" alt="foto" src="https://github.com/user-attachments/assets/bc2a18da-5ffb-4245-b17c-014de942bc45" />
-# YTU Prep Portal
+# YTU Prep Tracker
+
+<img width="1600" height="755" alt="YTU Prep Tracker Live App"
+src="https://github.com/user-attachments/assets/bc2a18da-5ffb-4245-b17c-014de942bc45" />
 
 A modular Streamlit web application built in Python for tracking
 exam scores, attendance limits, and pass scenarios for the
@@ -7,8 +9,9 @@ Yıldız Technical University (YTU) School of Foreign Languages
 (SFL) P4 preparatory program.
 
 This project is the web-based evolution of my earlier CLI tool
-(`ytu-p4-grade-calculator`), rebuilt with an interactive
-interface and isolated browser-session state.
+([`ytu-p4-grade-calculator`](https://github.com/tolgacakirci/ytu-p4-grade-calculator)),
+rebuilt with an interactive interface and isolated browser-session
+state.
 
 ## Live Demo
 
@@ -82,7 +85,8 @@ below (matching `WEIGHTS` in `models.py`):
 - `analytics.py` — Score, required average, attendance, and
   simulation logic
 - `models.py` — `P4Student` data model and official P4 rules
-- `requirements.txt` — Python dependency (`streamlit`)
+- `requirements.txt` — Pinned Python dependency
+  (`streamlit==1.68.0`)
 - `README.md` — Project documentation
 
 ## Getting Started (Local Optional)
@@ -90,28 +94,22 @@ below (matching `WEIGHTS` in `models.py`):
 ### Requirements
 
 - Python 3.12 or higher
-- `streamlit`
+- `streamlit==1.68.0`
 
 ### How to Run
 
 Clone the repository and move into the project directory:
 
-```bash
-git clone [https://github.com/tolgacakirci/ytu-prep-portal.git](https://github.com/tolgacakirci/ytu-prep-portal.git)
-cd ytu-prep-portal
-```
+git clone https://github.com/tolgacakirci/ytu-prep-tracker.git
+cd ytu-prep-tracker
 
 Install dependencies:
 
-```bash
 pip install -r requirements.txt
-```
 
 Run the application:
 
-```bash
 streamlit run app.py
-```
 
 ## Disclaimer
 
