@@ -19,7 +19,7 @@ EXAM_NAMES = {
     "end_of_term": "End-of-Term",
 }
 
-st.set_page_config(page_title="YTU P4 Grade Manager", page_icon="📊")
+st.set_page_config(page_title="YTU P4 Prep Tracker", page_icon="📊")
 
 # Keep each visitor's data isolated in their own browser session
 if "student" not in st.session_state:
@@ -47,7 +47,7 @@ with st.sidebar:
         st.session_state.clear()
         st.rerun()
 
-st.title("YTU P4 Grade Manager")
+st.title("YTU P4 Prep Tracker")
 st.caption(f"Student: **{student.name}**")
 
 points_col, left_weight_col, needed_col, absence_col = st.columns(4)
