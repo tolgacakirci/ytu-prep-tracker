@@ -1,6 +1,8 @@
 """Grade and attendance calculation functions for YTU P4 Prep Tracker."""
 
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_DOWN
+from decimal import Decimal, ROUND_CEILING, ROUND_DOWN
+
+from models import check_score
 
 TWO_PLACES = Decimal("0.01")
 
@@ -57,7 +59,7 @@ def get_absence_status(student):
 
     if remaining < 0:
         status = "FAILED"
-    elif remaining <= 4:
+    elif remaining <= student.CRITICAL_ABSENCE_THRESHOLD:
         status = "CRITICAL"
     else:
         status = "SAFE"
@@ -78,36 +80,19 @@ def simulate_final_score(student, hypothetical_scores):
     if not isinstance(hypothetical_scores, dict):
         raise ValueError("hypothetical_scores must be a dictionary.")
 
-    # Catch typos like "quiz1" instead of ignoring them silently.
-    for key in hypothetical_scores:
+    # Validate keys and values upfront so bad input never slips through.
+    validated_guesses = {}
+    for key, guess in hypothetical_scores.items():
         if key not in student.WEIGHTS:
             raise ValueError(f"Unknown exam key: {key}")
+        validated_guesses[key] = check_score(key, guess)
 
     total = Decimal("0")
 
     for key, weight in student.WEIGHTS.items():
         score = getattr(student, key)
-
         if score is None:
-            guess = hypothetical_scores.get(key)
-            if guess is not None:
-                if isinstance(guess, bool) or not isinstance(
-                    guess, (int, float, Decimal)
-                ):
-                    raise ValueError(f"{key} must be a number.")
-                try:
-                    score = Decimal(str(guess))
-                except InvalidOperation as exc:
-                    raise ValueError(
-                        f"{key} is not a valid number."
-                    ) from exc
-                if (
-                    not score.is_finite()
-                    or score < Decimal("0")
-                    or score > Decimal("100")
-                ):
-                    raise ValueError(f"{key} must be between 0 and 100.")
-
+            score = validated_guesses.get(key)
         if score is not None:
             total += score * weight
 
