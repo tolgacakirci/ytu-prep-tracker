@@ -142,10 +142,14 @@ st.set_page_config(page_title="YTU P4 Prep Tracker", page_icon="📊")
 if "student" not in st.session_state:
     st.session_state.student = P4Student()
 
+if "reset_counter" not in st.session_state:
+    st.session_state.reset_counter = 0
+
 if st.session_state.get("just_saved"):
     st.toast("Changes saved.")
     st.session_state["just_saved"] = False
 
+reset_id = st.session_state.reset_counter
 student = st.session_state.student
 pass_score = student.PASS_SCORE
 status = calculate_current_status(student)
@@ -167,7 +171,10 @@ with st.sidebar:
     st.caption(f"Version: v{APP_VERSION}")
 
     if st.button("Reset All Data", use_container_width=True):
+        # Increment key suffix so Streamlit remounts blank widgets.
+        next_reset = st.session_state.reset_counter + 1
         st.session_state.clear()
+        st.session_state.reset_counter = next_reset
         st.rerun()
 
 st.title("YTU P4 Prep Tracker")
@@ -240,7 +247,7 @@ tab_grades, tab_sim = st.tabs(["Actual Grades", "What-If Simulator"])
 
 with tab_grades:
     # Put inputs in a form so typing does not reload the page every time.
-    with st.form("grades_form"):
+    with st.form(f"grades_form_{reset_id}"):
         grade_left, grade_right = st.columns(2)
         new_scores = {}
 
@@ -261,7 +268,7 @@ with tab_grades:
                     max_value=100.0,
                     value=float(saved),
                     step=0.5,
-                    key=f"grade_{key}",
+                    key=f"grade_{key}_{reset_id}",
                 )
             else:
                 new_scores[key] = col.number_input(
@@ -271,7 +278,7 @@ with tab_grades:
                     value=None,
                     step=0.5,
                     placeholder="Not entered",
-                    key=f"grade_{key}",
+                    key=f"grade_{key}_{reset_id}",
                 )
 
         absence_input = st.number_input(
@@ -280,7 +287,7 @@ with tab_grades:
             max_value=student.MAX_TOTAL_HOURS,
             value=int(student.absence_used),
             step=1,
-            key="absence_used_input",
+            key=f"absence_used_input_{reset_id}",
         )
 
         if st.form_submit_button("Save Changes", type="primary"):
@@ -326,7 +333,7 @@ with tab_sim:
                 value=None,
                 step=0.5,
                 placeholder="Optional",
-                key=f"sim_{key}",
+                key=f"sim_{key}_{reset_id}",
             )
             if val is not None:
                 guesses[key] = val
