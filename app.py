@@ -258,28 +258,18 @@ with tab_grades:
                 col = grade_right
 
             weight_pct = round(student.WEIGHTS[key] * Decimal("100"))
-            saved = getattr(student, key)
             label = f"{name} ({weight_pct}%)"
 
-            if saved is not None:
-                new_scores[key] = col.number_input(
-                    label,
-                    min_value=0.0,
-                    max_value=100.0,
-                    value=float(saved),
-                    step=0.5,
-                    key=f"grade_{key}_{reset_id}",
-                )
-            else:
-                new_scores[key] = col.number_input(
-                    label,
-                    min_value=0.0,
-                    max_value=100.0,
-                    value=None,
-                    step=0.5,
-                    placeholder="Not entered",
-                    key=f"grade_{key}_{reset_id}",
-                )
+            # Always pass value=None so saved inputs stay clearable (x).
+            new_scores[key] = col.number_input(
+                label,
+                min_value=0.0,
+                max_value=100.0,
+                value=None,
+                step=0.5,
+                placeholder="Not entered",
+                key=f"grade_{key}_{reset_id}",
+            )
 
         absence_input = st.number_input(
             "Absence Hours Used",
