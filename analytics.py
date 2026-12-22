@@ -1,6 +1,14 @@
-def calculate_current_status(student):
-    current_points = 0.0
-    completed_weight = 0.0
+"""Grade and attendance calculation functions for YTU P4 Prep Tracker."""
+
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_DOWN
+
+TWO_PLACES = Decimal("0.01")
+
+
+def _get_raw_status(student):
+    """Calculate exact (not rounded) points and weights."""
+    current_points = Decimal("0")
+    completed_weight = Decimal("0")
 
     for key, weight in student.WEIGHTS.items():
         score = getattr(student, key)
@@ -8,31 +16,43 @@ def calculate_current_status(student):
             current_points += score * weight
             completed_weight += weight
 
-    remaining_weight = 1.0 - completed_weight
+    remaining_weight = Decimal("1") - completed_weight
+    return current_points, completed_weight, remaining_weight
+
+
+def calculate_current_status(student):
+    """Return rounded points for display, exact points, and weights."""
+    current_points, completed_weight, remaining_weight = _get_raw_status(
+        student
+    )
 
     return {
-        "current_points": round(current_points, 2),
-        "completed_weight": round(completed_weight, 2),
-        "remaining_weight": round(remaining_weight, 2),
+        "current_points": current_points.quantize(
+            TWO_PLACES, rounding=ROUND_DOWN
+        ),
+        "raw_points": current_points,
+        "completed_weight": completed_weight,
+        "remaining_weight": remaining_weight,
     }
 
 
 def calculate_required_average(student):
-    """Return needed average, 0.0 if already passed, or None if all done."""
-    status = calculate_current_status(student)
-    remaining_weight = status["remaining_weight"]
-    needed_points = student.PASS_SCORE - status["current_points"]
+    """Return needed average, 0.00 if passed, or None if all done."""
+    current_points, _, remaining_weight = _get_raw_status(student)
+    needed_points = student.PASS_SCORE - current_points
 
-    if remaining_weight == 0:
+    if remaining_weight <= Decimal("0"):
         return None
 
-    if needed_points <= 0:
-        return 0.0
+    if needed_points <= Decimal("0"):
+        return Decimal("0.00")
 
-    return round(needed_points / remaining_weight, 2)
+    required = needed_points / remaining_weight
+    return required.quantize(TWO_PLACES, rounding=ROUND_CEILING)
 
 
 def get_absence_status(student):
+    """Return attendance numbers and status: SAFE, CRITICAL, or FAILED."""
     remaining = student.MAX_ABSENCE - student.absence_used
 
     if remaining < 0:
@@ -51,16 +71,44 @@ def get_absence_status(student):
 
 
 def simulate_final_score(student, hypothetical_scores):
-    """Fill missing exam scores with hypothetical values and return total."""
-    total = 0.0
+    """Fill missing exam scores with guessed values and return total."""
+    if hypothetical_scores is None:
+        hypothetical_scores = {}
+
+    if not isinstance(hypothetical_scores, dict):
+        raise ValueError("hypothetical_scores must be a dictionary.")
+
+    # Catch typos like "quiz1" instead of ignoring them silently.
+    for key in hypothetical_scores:
+        if key not in student.WEIGHTS:
+            raise ValueError(f"Unknown exam key: {key}")
+
+    total = Decimal("0")
 
     for key, weight in student.WEIGHTS.items():
         score = getattr(student, key)
 
         if score is None:
-            score = hypothetical_scores.get(key)
+            guess = hypothetical_scores.get(key)
+            if guess is not None:
+                if isinstance(guess, bool) or not isinstance(
+                    guess, (int, float, Decimal)
+                ):
+                    raise ValueError(f"{key} must be a number.")
+                try:
+                    score = Decimal(str(guess))
+                except InvalidOperation as exc:
+                    raise ValueError(
+                        f"{key} is not a valid number."
+                    ) from exc
+                if (
+                    not score.is_finite()
+                    or score < Decimal("0")
+                    or score > Decimal("100")
+                ):
+                    raise ValueError(f"{key} must be between 0 and 100.")
 
         if score is not None:
             total += score * weight
 
-    return round(total, 2)
+    return total.quantize(TWO_PLACES, rounding=ROUND_DOWN)
