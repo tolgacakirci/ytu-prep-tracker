@@ -28,7 +28,7 @@ EXAM_NAMES = {
 }
 
 DISCLAIMER_TR = f"""
-**YASAL UYARI, GİZLİLİK VE SORUMLULUK REDDİ (v{APP_VERSION})**
+**[TR] YASAL UYARI, GİZLİLİK VE SORUMLULUK REDDİ (v{APP_VERSION})**
 
 **1. Bağımsız ve Gayriresmi Statü**
 
@@ -85,7 +85,7 @@ Tolga Çakırcı — [GitHub]({GITHUB_URL}) · [LinkedIn]({LINKEDIN_URL})
 """
 
 DISCLAIMER_EN = f"""
-**LEGAL NOTICE, PRIVACY & DISCLAIMER (v{APP_VERSION})**
+**[EN] LEGAL NOTICE, PRIVACY & DISCLAIMER (v{APP_VERSION})**
 
 **1. Independent and Unofficial Status**
 
