@@ -109,10 +109,10 @@ and cookie policies.
 
 All grades, averages, weights, attendance figures, and simulation
 outputs are for preview and informational purposes only. Exam weights,
-pass thresholds, attendance limits, and academic rules may change by
-YTU or YDYO without prior notice. Rounding rules, user input mistakes,
-browser issues, or software bugs may lead to differences from official
-records.
+pass thresholds, attendance limits, and academic rules may be changed
+by YTU or YDYO without prior notice. Rounding rules, user input
+mistakes, browser issues, or software bugs may lead to differences from
+official records.
 
 **4. Disclaimer of Warranty, Liability ("AS IS") & License**
 
@@ -213,10 +213,10 @@ elif needed_avg == Decimal("0"):
     if absence["status"] == "FAILED":
         st.warning(
             f"You reached {pass_score:.0f} pts, "
-            "but attendance limit is exceeded."
+            "but the attendance limit is exceeded."
         )
     else:
-        st.success(f"You already reached the {pass_score:.0f} pass score.")
+        st.success(f"You already reached {pass_score:.0f} pts (pass score).")
 elif needed_avg is None:
     if raw_pts >= pass_score and absence["status"] != "FAILED":
         st.success(f"Final result: PASS ({current_pts:.2f} pts).")
@@ -349,7 +349,7 @@ with tab_sim:
         elif total >= pass_score:
             st.warning(
                 f"Score reaches {pass_score:.0f} pts, "
-                "but attendance limit is exceeded."
+                "but the attendance limit is exceeded."
             )
         else:
             points_short = pass_score - total
