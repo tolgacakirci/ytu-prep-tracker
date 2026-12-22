@@ -3,7 +3,7 @@
 from decimal import Decimal, InvalidOperation
 
 
-def _check_score(field_name, value):
+def check_score(field_name, value):
     """Check that a score is empty (None) or a number from 0 to 100."""
     if value is None:
         return None
@@ -30,13 +30,15 @@ def _check_score(field_name, value):
     return dec_value
 
 
-def _check_absence(value):
-    """Check that absence hours is a whole number (0 or higher)."""
+def _check_absence(value, max_total_hours):
+    """Check that absence hours is a whole number in valid bounds."""
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError("absence_used must be a whole number.")
 
-    if value < 0:
-        raise ValueError("absence_used cannot be negative.")
+    if value < 0 or value > max_total_hours:
+        raise ValueError(
+            f"absence_used must be between 0 and {max_total_hours}."
+        )
 
     return value
 
@@ -57,6 +59,8 @@ class P4Student:
     }
 
     MAX_ABSENCE = 30
+    MAX_TOTAL_HOURS = 150
+    CRITICAL_ABSENCE_THRESHOLD = 4
     PASS_SCORE = Decimal("60")
 
     def __init__(
@@ -71,19 +75,21 @@ class P4Student:
         cpg=None,
         absence_used=0,
     ):
-        self.quiz_1 = _check_score("quiz_1", quiz_1)
-        self.quiz_2 = _check_score("quiz_2", quiz_2)
-        self.midterm = _check_score("midterm", midterm)
-        self.end_of_term = _check_score("end_of_term", end_of_term)
-        self.writing_portfolio = _check_score(
+        self.quiz_1 = check_score("quiz_1", quiz_1)
+        self.quiz_2 = check_score("quiz_2", quiz_2)
+        self.midterm = check_score("midterm", midterm)
+        self.end_of_term = check_score("end_of_term", end_of_term)
+        self.writing_portfolio = check_score(
             "writing_portfolio", writing_portfolio
         )
-        self.speaking_circle = _check_score(
+        self.speaking_circle = check_score(
             "speaking_circle", speaking_circle
         )
-        self.speaking_exam = _check_score("speaking_exam", speaking_exam)
-        self.cpg = _check_score("cpg", cpg)
-        self.absence_used = _check_absence(absence_used)
+        self.speaking_exam = check_score("speaking_exam", speaking_exam)
+        self.cpg = check_score("cpg", cpg)
+        self.absence_used = _check_absence(
+            absence_used, self.MAX_TOTAL_HOURS
+        )
 
     def __str__(self):
         entered = 0
