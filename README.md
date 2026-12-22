@@ -1,11 +1,11 @@
 # YTU P4 Prep Tracker
 
-<img width="1600" height="739" alt="V1 2 0" src="https://github.com/user-attachments/assets/e63fb58b-f6ea-4c47-9486-e7262646d05e" />
+<img width="1600" height="739" alt="YTU P4 Prep Tracker v1.2.1 screenshot" src="https://github.com/user-attachments/assets/e63fb58b-f6ea-4c47-9486-e7262646d05e" />
 
 A modular Streamlit web application built in Python for
 tracking exam scores, attendance limits, and pass scenarios
 for the Yıldız Technical University (YTU) School of Foreign
-Languages (SFL) P4 preparatory program.
+Languages (YDYO) P4 preparatory program.
 
 This project is the web-based evolution of my earlier CLI
 tool ([`ytu-p4-grade-calculator`](https://github.com/tolgacakirci/ytu-p4-grade-calculator)),
@@ -43,15 +43,16 @@ exams immediately.
   points, remaining exam weight, and the exact average
   needed on remaining assessments to reach `60.00`.
 - **Attendance Limit Monitor:** Tracks used absence hours
-  against the 30-hour limit (up to 150 total hours) with
+  against the 30-hour limit (input cap: 150 hrs) with
   automatic `CRITICAL` (4 hrs or fewer left) and `FAILED`
   warnings.
 - **What-If Simulator:** Tests hypothetical scores for
   unentered exams without changing saved grades, and checks
   the attendance limit before reporting a pass.
 - **Input Validation & Tests:** Validates score ranges
-  (`0–100`), absence hours, and simulation keys, backed by
-  a `pytest` unit test suite.
+  (`0–100`), absence hours (`0–150`), and simulation keys
+  via a shared `check_score` helper, backed by a `pytest`
+  unit test suite.
 - **Zero Personal Data & Legal Notice:** Removes all
   name/PII fields and includes a bilingual (`[TR]` / `[EN]`)
   legal disclaimer popover.
@@ -77,11 +78,12 @@ weights below (matching `WEIGHTS` in `models.py`):
 | **Total** | **100%** | Full weighted scale |
 
 - **Pass Score:** 60.00
-- **Max Absence:** 30 hours (out of 150 total hours)
+- **Max Absence:** 30 hours (input cap: 150 hrs)
 - **Critical Attendance:** 4 hours or fewer remaining
 
 > If grading weights or limits change, update `WEIGHTS`,
-> `PASS_SCORE`, or `MAX_ABSENCE` in `models.py` so the
+> `PASS_SCORE`, `MAX_ABSENCE`, `MAX_TOTAL_HOURS`, or
+> `CRITICAL_ABSENCE_THRESHOLD` in `models.py` so the
 > calculation logic and documentation stay in sync.
 
 ## Project Structure
@@ -90,9 +92,9 @@ weights below (matching `WEIGHTS` in `models.py`):
   and session management
 - `analytics.py` — `Decimal` score, required average,
   attendance, and simulation logic
-- `models.py` — `P4Student` data model, input validation,
+- `models.py` — `P4Student` data model, shared validation,
   and official P4 rules
-- `test_tracker.py` — `pytest` unit test suite (10 tests)
+- `test_tracker.py` — `pytest` unit test suite (13 tests)
 - `requirements.txt` — Pinned Python dependency
   (`streamlit==1.68.0`)
 - `LICENSE` — MIT License
@@ -109,29 +111,21 @@ weights below (matching `WEIGHTS` in `models.py`):
 
 Clone the repository and move into the project directory:
 
-```bash
-git clone https://github.com/tolgacakirci/ytu-prep-tracker.git
-cd ytu-prep-tracker
-```
+    git clone https://github.com/tolgacakirci/ytu-prep-tracker.git
+    cd ytu-prep-tracker
 
 Install dependencies:
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
 Run the application:
 
-```bash
-streamlit run app.py
-```
+    streamlit run app.py
 
 Run unit tests (optional):
 
-```bash
-pip install pytest
-pytest -v
-```
+    pip install pytest
+    pytest -v
 
 ## Disclaimer
 
