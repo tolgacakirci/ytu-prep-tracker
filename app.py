@@ -426,15 +426,23 @@ with tab_sim:
                 )
 
 st.divider()
-foot_left, foot_right = st.columns([3, 1], vertical_alignment="center")
-foot_left.caption(
+
+st.caption(
     f"YTU P4 Prep Tracker v{APP_VERSION} · "
     "Made by Tolga Çakırcı "
     f"([GitHub]({GITHUB_URL}) · [LinkedIn]({LINKEDIN_URL})). "
     "Unofficial tool. No personal data collected. "
     "Always verify with OBS."
 )
-with foot_right.popover("Legal Notice"):
+
+foot_tr, foot_en = st.columns(2)
+with foot_tr.popover(
+    "[TR] Legal Notice",
+    use_container_width=True,
+):
     st.markdown(DISCLAIMER_TR)
-    st.divider()
+with foot_en.popover(
+    "[EN] Legal Notice",
+    use_container_width=True,
+):
     st.markdown(DISCLAIMER_EN)
