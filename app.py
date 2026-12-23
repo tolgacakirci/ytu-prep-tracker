@@ -179,6 +179,47 @@ with st.sidebar:
 
 st.title("YTU P4 Prep Tracker")
 
+st.caption(
+    "Esas olarak P4 kuru için yapılmıştır "
+    "fakat sınav ağırlıkları aynı ise tüm "
+    "hazırlık kurları (P1–P4) kullanabilir. "
+    "Tüm notları 0–100 üzerinden girmeniz "
+    "gerekmektedir. Tam hali için "
+    "bilgilendirme metnini okuyunuz."
+)
+
+with st.expander("ℹ️ Kullanım Notu ve Uyarılar"):
+    st.markdown(
+        """
+        - **Kur Uyumu:** Sınav ağırlıkları
+          aynıysa tüm hazırlık kurları
+          (P1–P4) kullanabilir.
+        - **Devamsızlık (Absence):** Sınır
+          yalnızca **P4 (30 saat)** içindir.
+          P1–P3 öğrencilerinin bu alanı
+          **boş (0) bırakması** önerilir.
+        - **0–100 Ölçeği:** Tüm notları 100
+          üzerinden girin (ör. Midterm
+          40/50 ise `80`, toplam Writing
+          198/200 ise `99`).
+        - **Mobil Kullanım:** Notu yazdıktan
+          sonra **"Save Changes"** butonuna
+          basmayı unutmayın; yoksa değer
+          algılanmaz.
+        - **Simülasyon (`What-If`):** Gerçek
+          notları kaydettikten sonra kalan
+          sınavlar için tahmin girin; boş
+          bırakılanlar `0` sayılır.
+        - **Doğruluk:** Hesaplamalar yuvarlama
+          hatası olmadan `Decimal` ile
+          yapılır. Hesap hatası ihtimali
+          pratikte 0'a çok yakındır.
+        - **Gizlilik:** Verileriniz sunucuda
+          saklanmaz; sekmeyi kapatınca
+          otomatik silinir.
+        """
+    )
+
 points_col, left_weight_col, needed_col, absence_col = st.columns(4)
 points_col.metric("Current Points", f"{current_pts:.2f}")
 left_weight_col.metric("Remaining", f"{rem_pct}%")
@@ -272,7 +313,7 @@ with tab_grades:
             )
 
         absence_input = st.number_input(
-            "Absence Hours Used",
+            "Absence Hours Used (Only for P4 Students)",
             min_value=0,
             max_value=student.MAX_TOTAL_HOURS,
             value=int(student.absence_used),
