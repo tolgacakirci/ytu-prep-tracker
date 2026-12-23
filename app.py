@@ -437,7 +437,7 @@ st.caption(
 
 foot_tr, foot_en = st.columns(2)
 with foot_tr.popover(
-    "[TR] Legal Notice",
+    "[TR] Yasal Uyarı",
     use_container_width=True,
 ):
     st.markdown(DISCLAIMER_TR)
